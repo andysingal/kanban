@@ -1,5 +1,7 @@
 # Kanban Project Manager
 
+![Kanban board screenshot](screenshot.png)
+
 ## Instructions
 
 This is a skeleton project to be the basis for your Kanban project for Week 1 of the Complete AI Coder Course. See the course resources for more.
