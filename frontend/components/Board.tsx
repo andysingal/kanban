@@ -53,6 +53,18 @@ export default function Board() {
     })
   }
 
+  const handleReorderCards = (columnId: string, reorderedCards: ICard[]) => {
+    setBoard((prev) => {
+      if (!prev) return prev
+      return {
+        ...prev,
+        columns: prev.columns.map((col) =>
+          col.id === columnId ? { ...col, cards: reorderedCards } : col
+        ),
+      }
+    })
+  }
+
   const handleDragStart = (e: React.DragEvent, cardId: string, columnId: string) => {
     setDraggedCard({ cardId, columnId })
     if (e.dataTransfer) {
@@ -113,9 +125,14 @@ export default function Board() {
     <div className="min-h-screen bg-gradient-to-br from-dark-navy via-blue-900 to-dark-navy p-6 md:p-8">
       <div className="max-w-full">
         <div className="mb-8">
-          <h1 className="text-5xl font-bold text-white mb-3">{board.name}</h1>
-          <div className="h-1 w-24 bg-gradient-to-r from-accent-yellow to-primary-blue rounded"></div>
-          <p className="text-primary-blue mt-2 text-sm font-medium">5 Columns - Drag cards to move</p>
+          <div className="flex items-center gap-4 mb-4">
+            <div className="h-12 w-12 bg-gradient-to-br from-accent-yellow to-secondary-purple rounded-lg flex items-center justify-center">
+              <span className="text-2xl">📋</span>
+            </div>
+            <h1 className="text-5xl font-bold text-white">{board.name}</h1>
+          </div>
+          <div className="h-1.5 w-32 bg-gradient-to-r from-accent-yellow via-secondary-purple to-primary-blue rounded"></div>
+          <p className="text-primary-blue mt-3 text-sm font-medium">5 Columns • Drag cards to move • Click title to rename</p>
         </div>
 
         <div className="flex gap-6 overflow-x-auto pb-4 pr-4">
@@ -126,6 +143,7 @@ export default function Board() {
                 onAddCard={handleAddCard}
                 onDeleteCard={handleDeleteCard}
                 onRenameColumn={handleRenameColumn}
+                onReorderCards={handleReorderCards}
                 onDragStart={handleDragStart}
                 onDragOver={handleDragOver}
                 onDrop={handleDrop}
